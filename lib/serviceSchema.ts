@@ -42,6 +42,14 @@ export const SERVICE_SCHEMAS = {
     description:
       "Professional SEO audit covering technical SEO, content, rankings, backlinks, competitors, and AI visibility with clear action points.",
   },
+  "seo-consultancy-services": {
+    slug: "seo-consultancy-services",
+    name: "SEO Consultancy Services",
+    serviceType: "SEO Consultancy",
+    path: "/services/seo-consultancy-services",
+    description:
+      "SEO consultancy in London for businesses whose plan isn't moving. Senior consultants set priorities your team can act on. Book a free strategy session.",
+  },
   "seo-content-writing-services": {
     slug: "seo-content-writing-services",
     name: "SEO Content Writing Services",
