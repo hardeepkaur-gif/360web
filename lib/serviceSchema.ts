@@ -50,6 +50,14 @@ export const SERVICE_SCHEMAS = {
     description:
       "SEO consultancy in London for businesses whose plan isn't moving. Senior consultants set priorities your team can act on. Book a free strategy session.",
   },
+  "technical-seo-services": {
+    slug: "technical-seo-services",
+    name: "Technical SEO Services",
+    serviceType: "Technical SEO",
+    path: "/services/technical-seo-services",
+    description:
+      "Page not indexed or ranking lost? Our technical SEO services London find the cause, then our specialists fix it. Get free technical SEO services.",
+  },
   "seo-content-writing-services": {
     slug: "seo-content-writing-services",
     name: "SEO Content Writing Services",
