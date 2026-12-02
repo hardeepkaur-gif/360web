@@ -5076,6 +5076,9 @@ a.gr-action:hover { background: var(--g-hover); color: var(--g-text); }
   font-weight: 600;
   color: var(--navy);
   position: relative;
+  align-self: flex-start;
+  width: fit-content;
+  max-width: 100%;
 }
 .svc-panel__link span { transition: transform .3s var(--ease); display: inline-block; }
 .svc-panel__link::after {

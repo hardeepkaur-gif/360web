@@ -1,12 +1,16 @@
 import { SITE_URL } from "@/lib/site";
-import { ORG_ID, SITE_SERVICES, createSchemaGraph } from "@/lib/siteSchema";
+import {
+  ORG_ID,
+  WEBSITE_ID,
+  createSchemaGraph,
+} from "@/lib/siteSchema";
 
 /** Citation-friendly facts for generative engines (ChatGPT, Perplexity, Google AI). */
 export const GEO_ENTITY_FACTS = {
   brand: "360 Web Solutions",
   legalName: "360 Smart Solutions Limited",
   tagline:
-    "UK digital marketing agency for SEO, PPC, web design, and content with in-house strategy and measurable growth.",
+    "Full-service digital marketing agency in London since 2013. SEO, PPC, Content, Web and AI search under one roof. Book a free 1-hour strategy session.",
   location: "London, United Kingdom",
   phone: "+44 20 7183 5339",
   email: "info@360websolutions.co.uk",
@@ -74,43 +78,24 @@ const GEO_KEY_PAGES = [
   },
 ] as const;
 
+/**
+ * GEO layer must NOT emit a second ProfessionalService.
+ * Only a WebPage summary that points at the single #organization entity.
+ */
 export function createGeoOptimizationGraph() {
   return createSchemaGraph({
-    "@type": "ProfessionalService",
-    "@id": `${SITE_URL}/#geo-entity`,
-    name: GEO_ENTITY_FACTS.brand,
-    legalName: GEO_ENTITY_FACTS.legalName,
-    url: SITE_URL,
+    "@type": "WebPage",
+    "@id": `${SITE_URL}/#geo-summary`,
+    name: `${GEO_ENTITY_FACTS.brand} — AI & GEO Summary`,
     description: GEO_ENTITY_FACTS.tagline,
-    telephone: GEO_ENTITY_FACTS.phone.replace(/\s/g, ""),
-    email: GEO_ENTITY_FACTS.email,
-    areaServed: GEO_ENTITY_FACTS.serviceArea,
-    knowsAbout: [...GEO_ENTITY_FACTS.specialties],
-    sameAs: { "@id": ORG_ID },
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: "Digital Marketing & GEO Services",
-      itemListElement: SITE_SERVICES.map((service) => ({
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: service.name,
-          url: `${SITE_URL}${service.path}`,
-        },
-      })),
-    },
-    mainEntityOfPage: {
-      "@type": "WebPage",
-      "@id": `${SITE_URL}/#geo-summary`,
-      name: `${GEO_ENTITY_FACTS.brand} — AI & GEO Summary`,
-      description: GEO_ENTITY_FACTS.tagline,
-      url: `${SITE_URL}/llms.txt`,
-      inLanguage: "en-GB",
-      isPartOf: { "@id": `${SITE_URL}/#website` },
-      speakable: {
-        "@type": "SpeakableSpecification",
-        cssSelector: ["h1", "h2", ".hero__subtitle", ".faq-row__question"],
-      },
+    url: `${SITE_URL}/llms.txt`,
+    inLanguage: "en-GB",
+    isPartOf: { "@id": WEBSITE_ID },
+    about: { "@id": ORG_ID },
+    publisher: { "@id": ORG_ID },
+    speakable: {
+      "@type": "SpeakableSpecification",
+      cssSelector: ["h1", "h2", ".hero__subtitle", ".faq-row__question"],
     },
   });
 }

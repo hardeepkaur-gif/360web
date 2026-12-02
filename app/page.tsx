@@ -7,14 +7,14 @@ import { HomeSchemaScript } from "@/components/HomeSchemaScript";
 import { loadLegacyHomePageParts } from "@/lib/loadLegacySiteChrome";
 
 export const metadata: Metadata = {
-  title: "Award-Winning Digital Marketing Agency London | SEO and PPC",
+  title: "Digital Marketing Agency London | 360 Web Solutions",
   description:
-    "UK digital marketing agency for SEO, PPC, web design, and content — in-house strategy, execution, and measurable growth across every channel.",
+    "Full-service digital marketing agency in London since 2013. SEO, PPC, Content, Web and AI search under one roof. Book a free 1-hour strategy session.",
   ...socialMeta({
     path: "/",
-    title: "Award-Winning Digital Marketing Agency London | SEO and PPC",
+    title: "Digital Marketing Agency London | 360 Web Solutions",
     description:
-      "UK digital marketing agency for SEO, PPC, web design, and content — in-house strategy, execution, and measurable growth across every channel.",
+      "Full-service digital marketing agency in London since 2013. SEO, PPC, Content, Web and AI search under one roof. Book a free 1-hour strategy session.",
   }),
 };
 

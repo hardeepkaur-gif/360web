@@ -103,7 +103,7 @@ export const organizationNode = {
     url: `${SITE_URL}/assets/images/logo.webp`,
   },
   description:
-    "UK digital marketing agency for SEO, PPC, web design, and content — in-house strategy, execution, and measurable growth across every channel.",
+    "Full-service digital marketing agency in London since 2013. SEO, PPC, Content, Web and AI search under one roof. Book a free 1-hour strategy session.",
   telephone: "+442071835339",
   email: "info@360websolutions.co.uk",
   priceRange: "££",
@@ -124,6 +124,16 @@ export const organizationNode = {
       name: "London",
     },
   ],
+  knowsAbout: [
+    "Search Engine Optimisation (SEO)",
+    "Generative Engine Optimisation (GEO)",
+    "Answer Engine Optimisation (AEO)",
+    "Pay-Per-Click (PPC) / Google Ads",
+    "AI Marketing",
+    "Conversion Rate Optimisation (CRO)",
+    "Web Development",
+    "Content Marketing",
+  ],
   openingHoursSpecification: [
     {
       "@type": "OpeningHoursSpecification",
@@ -133,9 +143,10 @@ export const organizationNode = {
         "Wednesday",
         "Thursday",
         "Friday",
+        "Saturday",
       ],
       opens: "09:00",
-      closes: "18:00",
+      closes: "19:00",
     },
   ],
   sameAs: SOCIAL_PROFILES,

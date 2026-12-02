@@ -7,10 +7,10 @@ type HomeHeroProps = {
 export function HomeHero({ innerHtml }: HomeHeroProps) {
   return (
     <section className="hero hero--editorial" id="home">
-      <div className="hero__bg" aria-hidden="true">
+      <div className="hero__bg">
         <Image
           src="/assets/images/hero-home-cover.webp"
-          alt=""
+          alt="360 Web Solutions London digital marketing team collaborating in a modern office"
           fill
           sizes="(min-width:1200px) 1335px, 100vw"
           quality={65}
@@ -19,8 +19,10 @@ export function HomeHero({ innerHtml }: HomeHeroProps) {
           fetchPriority="high"
           preload
         />
-        <div className="hero__bg-overlay" />
-        <span className="hero__watermark">360</span>
+        <div className="hero__bg-overlay" aria-hidden="true" />
+        <span className="hero__watermark" aria-hidden="true">
+          360
+        </span>
       </div>
       <div
         style={{ display: "contents" }}
