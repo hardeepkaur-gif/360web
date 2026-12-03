@@ -35,6 +35,7 @@ const servicePages: SitemapEntry[] = [
   "seo-audit-services",
   "seo-consultancy-services",
   "technical-seo-services",
+  "ecommerce-seo-services",
   "seo-content-writing-services",
   "content-marketing-services",
   "copywriting-agency",

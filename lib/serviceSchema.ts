@@ -58,6 +58,14 @@ export const SERVICE_SCHEMAS = {
     description:
       "Page not indexed or ranking lost? Our technical SEO services London find the cause, then our specialists fix it. Get free technical SEO services.",
   },
+  "ecommerce-seo-services": {
+    slug: "ecommerce-seo-services",
+    name: "Ecommerce SEO Services",
+    serviceType: "Ecommerce SEO",
+    path: "/services/ecommerce-seo-services",
+    description:
+      "Ecommerce SEO services for all marketplaces, with technical fixes, category and product page optimisation, and clear, actionable reporting. Book a call with us.",
+  },
   "seo-content-writing-services": {
     slug: "seo-content-writing-services",
     name: "SEO Content Writing Services",

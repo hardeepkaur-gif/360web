@@ -31,6 +31,10 @@ export const SITE_SERVICES = [
     path: "/services/technical-seo-services",
   },
   {
+    name: "Ecommerce SEO Services",
+    path: "/services/ecommerce-seo-services",
+  },
+  {
     name: "SEO Content Writing Services",
     path: "/services/seo-content-writing-services",
   },
