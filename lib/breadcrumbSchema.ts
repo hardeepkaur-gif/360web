@@ -157,6 +157,12 @@ export const PAGE_BREADCRUMBS = {
       path: "/healthcare-digital-marketing-agency",
     },
   ],
+  fintechMarketingAgency: [
+    {
+      name: "Fintech Marketing Agency",
+      path: "/fintech-marketing-agency",
+    },
+  ],
 } as const satisfies Record<string, BreadcrumbItem[]>;
 
 export const PAGE_DESCRIPTIONS = {
@@ -184,6 +190,8 @@ export const PAGE_DESCRIPTIONS = {
     "Intellectual property notice for 360websolutions.co.uk and client deliverables.",
   healthcareDigitalMarketingAgency:
     "Healthcare digital marketing agency for UK clinics, hospitals, and healthcare businesses — NHS-experienced leadership, SEO, paid media, and compliant patient lead generation.",
+  fintechMarketingAgency:
+    "Fintech marketing agency in London helping brands turn traffic into funded accounts with FCA-aware SEO, PPC and AI search. Book a free strategy session.",
 } as const;
 
 export type PageBreadcrumbKey = keyof typeof PAGE_BREADCRUMBS;
