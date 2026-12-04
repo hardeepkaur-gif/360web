@@ -22,6 +22,15 @@ body:has(#link-building-hero-title) #main.svc-page {
   min-width: 0;
 }
 
+#link-building-services-include.section {
+  padding-top: 0;
+}
+
+#link-building-timeline.section.svc-ai-need {
+  padding-top: 0;
+  border-top: none;
+}
+
 #link-building-white-vs-black .compare__head,
 #link-building-white-vs-black .compare__row {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;

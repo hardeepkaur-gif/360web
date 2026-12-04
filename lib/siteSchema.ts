@@ -118,6 +118,7 @@ export const organizationNode = {
     postalCode: "E16 2LR",
     addressCountry: "GB",
   },
+  hasMap: "https://share.google/VlClB6KZzYiCQH0vc",
   areaServed: [
     {
       "@type": "Country",
@@ -147,10 +148,9 @@ export const organizationNode = {
         "Wednesday",
         "Thursday",
         "Friday",
-        "Saturday",
       ],
       opens: "09:00",
-      closes: "19:00",
+      closes: "21:00",
     },
   ],
   sameAs: SOCIAL_PROFILES,

@@ -729,6 +729,44 @@
 
 /* Delivered — reuses .seo-trust.seo-trust--includes from globals (8-card grid) */
 
+/* eHealth: 7 separate cards, centred last row, no grey fill between */
+#cs-ehealth-delivered .seo-trust__cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: visible;
+}
+
+#cs-ehealth-delivered .seo-trust-card {
+  flex: 0 1 calc((100% - 48px) / 4);
+  max-width: calc((100% - 48px) / 4);
+  box-sizing: border-box;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+@media (max-width: 1024px) {
+  #cs-ehealth-delivered .seo-trust-card {
+    flex: 0 1 calc((100% - 16px) / 2);
+    max-width: calc((100% - 16px) / 2);
+  }
+}
+
+@media (max-width: 560px) {
+  #cs-ehealth-delivered .seo-trust-card {
+    flex: 0 1 100%;
+    max-width: 100%;
+  }
+}
+
 /* Virco Dental: 6 cards in 3×2 grid */
 #cs-virco-delivered .seo-trust__cards {
   grid-template-columns: repeat(3, minmax(0, 1fr));

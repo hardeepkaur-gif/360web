@@ -32,6 +32,94 @@ const WEBDEV_ROUTE_CSS = `
 #main.svc-page.svc-page--webdev>#webdev-cases-cta{order:11!important}
 #main.svc-page.svc-page--webdev>#faq-webdev{order:12!important}
 .hero.hero--webdev .hero-lead__title{font-size:clamp(17px,1.7vw,21px)!important}
+
+/* Case studies grid — styles live in all.css but pages load inner.min.css */
+#webdev-case-studies.webdev-cases {
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+  clear: both;
+  width: 100%;
+}
+#webdev-case-studies .webdev-cases__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 28px;
+}
+#webdev-case-studies .webdev-cases__card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform .45s var(--ease), box-shadow .45s var(--ease);
+}
+#webdev-case-studies .webdev-cases__card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 28px 60px rgba(15, 42, 74, .12);
+}
+#webdev-case-studies .webdev-cases__media {
+  aspect-ratio: 16 / 10;
+  background-size: cover;
+  background-position: center;
+  background-color: var(--navy);
+}
+#webdev-case-studies .webdev-cases__body {
+  padding: 22px 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+#webdev-case-studies .webdev-cases__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+#webdev-case-studies .webdev-cases__tags span {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(15, 42, 74, .06);
+  color: var(--ink-2);
+}
+#webdev-case-studies .webdev-cases__body h3 {
+  font-size: 22px;
+  margin: 0;
+}
+#webdev-case-studies .webdev-cases__body p {
+  margin: 0;
+  color: var(--ink-3);
+  font-size: 15px;
+  line-height: 1.55;
+  flex: 1;
+}
+#webdev-case-studies .webdev-cases__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--blue);
+}
+#webdev-case-studies .webdev-cases__card:hover .webdev-cases__link {
+  color: var(--coral);
+}
+@media (max-width: 991px) {
+  #webdev-case-studies .webdev-cases__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  #webdev-case-studies .webdev-cases__grid {
+    grid-template-columns: 1fr;
+  }
+}
 `;
 
 export default function WebDevelopmentServicesPage() {

@@ -441,6 +441,320 @@ body:has(#copywriting-hero-title) #copywriting-certifications .ai-cert-stripes__
     opacity: 0.55;
   }
 }
+
+/* Pricing section — styles live in all.css but pages load inner.min.css */
+#copywriting-pricing.copywriting-pricing {
+  background: #f5f7fa;
+}
+
+#copywriting-pricing .section__head {
+  text-align: center;
+  max-width: 760px;
+  margin-inline: auto;
+}
+
+#copywriting-pricing .section__lede {
+  margin-inline: auto;
+}
+
+#copywriting-pricing .copywriting-pricing__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(28px, 4vw, 44px);
+  align-items: stretch;
+  margin-top: clamp(32px, 4.5vw, 48px);
+}
+
+#copywriting-pricing .copywriting-pricing__table-wrap,
+#copywriting-pricing .copywriting-pricing__factors {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  min-width: 0;
+}
+
+#copywriting-pricing .copywriting-pricing__table-wrap .compare__table {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 24px 56px rgba(15, 42, 74, 0.08);
+}
+
+#copywriting-pricing .compare__head {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr) !important;
+  background: var(--white);
+  border-bottom: 1px solid var(--line);
+}
+
+#copywriting-pricing .compare__row {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr) !important;
+  flex: 1;
+  margin: 0 !important;
+  padding: 0 !important;
+  gap: 0 !important;
+  border: none !important;
+  border-bottom: 1px solid var(--line) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+#copywriting-pricing .compare__row--last {
+  border-bottom: none !important;
+}
+
+#copywriting-pricing .compare__head .compare__cell,
+#copywriting-pricing .compare__row .compare__cell {
+  display: flex !important;
+  align-items: center;
+  padding: 16px 20px !important;
+  border-right: 1px solid var(--line-2);
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: inherit !important;
+}
+
+#copywriting-pricing .compare__head .compare__cell:last-child,
+#copywriting-pricing .compare__row .compare__cell:last-child {
+  border-right: none;
+  justify-content: flex-end;
+  text-align: right;
+  padding-right: 22px !important;
+  font-weight: 600;
+  color: var(--ink-2);
+  white-space: normal;
+}
+
+#copywriting-pricing .compare__row .compare__cell--label {
+  justify-content: flex-start;
+  text-align: left;
+  background: transparent !important;
+  border: none !important;
+  color: var(--navy) !important;
+  font-size: 14.5px !important;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+#copywriting-pricing .compare__row .compare__cell:nth-child(2)::before,
+#copywriting-pricing .compare__row .compare__cell:not(.compare__cell--label)::before {
+  display: none !important;
+  content: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  margin: 0 !important;
+}
+
+#copywriting-pricing .compare__row--last .compare__cell:first-child {
+  border-bottom-left-radius: var(--radius-xl);
+}
+
+#copywriting-pricing .compare__row--last .compare__cell:last-child {
+  border-bottom-right-radius: var(--radius-xl);
+}
+
+#copywriting-pricing .copywriting-pricing__factors-card {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(28px, 3.5vw, 36px);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(255, 255, 255, 0.88)),
+    linear-gradient(135deg, #fff7f4 0%, #f4f8ff 52%, #ffffff 100%);
+  border: 1px solid rgba(26, 95, 191, 0.1);
+  box-shadow:
+    0 24px 56px rgba(15, 42, 74, 0.08),
+    0 1px 0 rgba(255, 255, 255, 0.9) inset;
+}
+
+#copywriting-pricing .copywriting-pricing__factors-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(360px 220px at 100% 0%, rgba(255, 77, 58, 0.1), transparent 58%),
+    radial-gradient(280px 200px at 0% 100%, rgba(26, 95, 191, 0.08), transparent 62%);
+  pointer-events: none;
+}
+
+#copywriting-pricing .copywriting-pricing__factors-card::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: linear-gradient(180deg, var(--coral), #1a5fbf);
+}
+
+#copywriting-pricing .copywriting-pricing__factors-title,
+#copywriting-pricing .copywriting-pricing__factors-list {
+  position: relative;
+  z-index: 1;
+}
+
+#copywriting-pricing .copywriting-pricing__factors-title {
+  margin: 0 0 22px;
+  font-family: var(--font-display);
+  font-size: clamp(18px, 1.75vw, 22px);
+  font-weight: 800;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  color: var(--navy);
+}
+
+#copywriting-pricing .copywriting-pricing__factors-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 18px;
+}
+
+#copywriting-pricing .copywriting-pricing__factor {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+  padding: 16px 16px 16px 14px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(15, 42, 74, 0.08);
+}
+
+#copywriting-pricing .copywriting-pricing__factor-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--coral);
+  background: rgba(255, 77, 58, 0.1);
+  border: 1px solid rgba(255, 77, 58, 0.22);
+}
+
+#copywriting-pricing .copywriting-pricing__factor-copy strong {
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--font-display);
+  font-size: 15px;
+  line-height: 1.35;
+  color: var(--navy);
+}
+
+#copywriting-pricing .copywriting-pricing__factor-copy p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.62;
+  color: var(--ink-3);
+}
+
+#copywriting-pricing .copywriting-pricing__footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 20px;
+  max-width: 640px;
+  margin: clamp(36px, 5vw, 52px) auto 0;
+}
+
+#copywriting-pricing .copywriting-pricing__footer-note {
+  margin: 0;
+  padding: 16px 20px;
+  border-radius: 14px;
+  font-size: 15px;
+  line-height: 1.65;
+  font-weight: 600;
+  color: var(--navy);
+  background: linear-gradient(135deg, rgba(255, 77, 58, 0.08), rgba(26, 95, 191, 0.06));
+  border: 1px solid rgba(255, 77, 58, 0.14);
+}
+
+#copywriting-pricing .copywriting-pricing__footer-cta {
+  align-self: center;
+}
+
+@media (max-width: 960px) {
+  #copywriting-pricing .copywriting-pricing__grid {
+    grid-template-columns: 1fr;
+  }
+
+  #copywriting-pricing .copywriting-pricing__footer-cta {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 640px) {
+  #copywriting-pricing .compare__head {
+    display: none !important;
+  }
+
+  #copywriting-pricing .compare__table {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    overflow: visible;
+  }
+
+  #copywriting-pricing .compare__row {
+    grid-template-columns: 1fr !important;
+    gap: 8px !important;
+    padding: 16px !important;
+    margin-bottom: 12px !important;
+    border: 1px solid var(--line) !important;
+    border-radius: 16px !important;
+    background: var(--white) !important;
+    box-shadow: 0 16px 44px rgba(15, 42, 74, 0.06) !important;
+  }
+
+  #copywriting-pricing .compare__row--last {
+    margin-bottom: 0 !important;
+  }
+
+  #copywriting-pricing .compare__row .compare__cell {
+    border-right: none !important;
+    padding: 4px 2px !important;
+    justify-content: flex-start !important;
+    text-align: left !important;
+  }
+
+  #copywriting-pricing .compare__row .compare__cell:last-child {
+    justify-content: flex-start !important;
+    text-align: left !important;
+    padding-right: 2px !important;
+  }
+
+  #copywriting-pricing .compare__row .compare__cell:not(.compare__cell--label)::before {
+    content: attr(data-label) !important;
+    display: block !important;
+    font-family: var(--font-display);
+    font-size: 10.5px;
+    color: var(--ink-4);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    margin-bottom: 4px !important;
+  }
+}
 `;
 
 export default function CopywritingAgencyPage() {
