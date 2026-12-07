@@ -26,6 +26,18 @@ body:has(#link-building-hero-title) #main.svc-page {
   padding-top: 0;
 }
 
+#link-building-why-fail .seo-who-needs__title {
+  white-space: normal;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+  max-width: 920px;
+  margin-inline: auto;
+}
+
+#link-building-why-fail .seo-who-needs__title .grad-coral {
+  display: block;
+}
+
 #link-building-timeline.section.svc-ai-need {
   padding-top: 0;
   border-top: none;
