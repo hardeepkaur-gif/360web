@@ -30,6 +30,11 @@ const industryPages: SitemapEntry[] = [
     changeFrequency: "monthly",
     priority: 0.85,
   },
+  {
+    path: "/digital-marketing-for-law-firms",
+    changeFrequency: "monthly",
+    priority: 0.85,
+  },
 ];
 
 /** Keep in sync with `content/partials/site-header.html` Services dropdown. */

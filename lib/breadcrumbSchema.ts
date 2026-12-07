@@ -163,6 +163,12 @@ export const PAGE_BREADCRUMBS = {
       path: "/fintech-marketing-agency",
     },
   ],
+  digitalMarketingForLawFirms: [
+    {
+      name: "Digital Marketing for Law Firms",
+      path: "/digital-marketing-for-law-firms",
+    },
+  ],
 } as const satisfies Record<string, BreadcrumbItem[]>;
 
 export const PAGE_DESCRIPTIONS = {
@@ -192,6 +198,8 @@ export const PAGE_DESCRIPTIONS = {
     "Healthcare digital marketing agency for UK clinics, hospitals, and healthcare businesses — NHS-experienced leadership, SEO, paid media, and compliant patient lead generation.",
   fintechMarketingAgency:
     "Fintech marketing agency in London helping brands turn traffic into funded accounts with FCA-aware SEO, PPC and AI search. Book a free strategy session.",
+  digitalMarketingForLawFirms:
+    "360 Web Solutions provides digital marketing for law firms. It includes SEO, Google Ads, web and AI search, built to win instructions. Get your free audit now.",
 } as const;
 
 export type PageBreadcrumbKey = keyof typeof PAGE_BREADCRUMBS;
