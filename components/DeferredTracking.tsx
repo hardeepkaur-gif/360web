@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 
-const GTM_ID = "GTM-PF74BC4M";
+const GA_MEASUREMENT_ID = "G-ENTN86VEXH";
 const META_PIXEL_ID = "2397962760612638";
 
 const INTERACTION_EVENTS = [
@@ -26,6 +26,7 @@ fbq('track','PageView');`;
 declare global {
   interface Window {
     dataLayer?: unknown[];
+    gtag?: (...args: unknown[]) => void;
   }
 }
 
@@ -37,11 +38,18 @@ function injectTracking() {
   injected = true;
 
   window.dataLayer = window.dataLayer || [];
-  window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
-  const gtm = document.createElement("script");
-  gtm.async = true;
-  gtm.src = `https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`;
-  document.head.appendChild(gtm);
+  // Google's gtag pushes the Arguments object, not a plain array.
+  window.gtag = function gtag() {
+    // eslint-disable-next-line prefer-rest-params
+    window.dataLayer!.push(arguments);
+  };
+  window.gtag("js", new Date());
+  window.gtag("config", GA_MEASUREMENT_ID);
+
+  const ga = document.createElement("script");
+  ga.async = true;
+  ga.src = `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`;
+  document.head.appendChild(ga);
 
   const pixel = document.createElement("script");
   pixel.text = META_PIXEL_SNIPPET;
@@ -49,9 +57,8 @@ function injectTracking() {
 }
 
 /**
- * Loads Google Tag Manager and the Meta Pixel on the first real user
- * interaction instead of during page load (keeps them off the main thread
- * while Lighthouse measures TBT). Same container / pixel IDs as before.
+ * Loads GA4 and the Meta Pixel on the first real user interaction instead of
+ * during page load (keeps them off the main thread while Lighthouse measures TBT).
  */
 export default function DeferredTracking() {
   useEffect(() => {
