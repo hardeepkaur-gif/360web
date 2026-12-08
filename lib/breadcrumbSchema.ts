@@ -169,6 +169,12 @@ export const PAGE_BREADCRUMBS = {
       path: "/digital-marketing-for-law-firms",
     },
   ],
+  ecommerceDigitalMarketingAgency: [
+    {
+      name: "E-commerce Digital Marketing Agency",
+      path: "/ecommerce-digital-marketing-agency",
+    },
+  ],
 } as const satisfies Record<string, BreadcrumbItem[]>;
 
 export const PAGE_DESCRIPTIONS = {
@@ -200,6 +206,8 @@ export const PAGE_DESCRIPTIONS = {
     "Fintech marketing agency in London helping brands turn traffic into funded accounts with FCA-aware SEO, PPC and AI search. Book a free strategy session.",
   digitalMarketingForLawFirms:
     "360 Web Solutions provides digital marketing for law firms. It includes SEO, Google Ads, web and AI search, built to win instructions. Get your free audit now.",
+  ecommerceDigitalMarketingAgency:
+    "E-commerce digital marketing for higher-converting online stores. SEO, Google Shopping, CRO, content and email automation to win more orders. Book a free strategy session.",
 } as const;
 
 export type PageBreadcrumbKey = keyof typeof PAGE_BREADCRUMBS;
