@@ -3210,6 +3210,16 @@ a.gr-action:hover { background: var(--g-hover); color: var(--g-text); }
   align-items: center;
 }
 
+/* Contact form honeypot — off-screen, not for humans */
+.form-hp {
+  position: absolute;
+  left: -10000px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
 .home-crawl-services {
   position: absolute;
   width: 1px;

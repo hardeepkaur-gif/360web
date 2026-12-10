@@ -9,6 +9,10 @@
     var hp = document.createElement("div");
     hp.className = "form-hp";
     hp.setAttribute("aria-hidden", "true");
+    hp.setAttribute(
+      "style",
+      "position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden;",
+    );
     hp.innerHTML =
       '<label for="cs-audit-hp-ref-x7">Website</label>' +
       '<input type="text" name="hp_ref_x7" id="cs-audit-hp-ref-x7" value="" tabindex="-1" autocomplete="off" />';
