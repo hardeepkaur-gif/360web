@@ -5,10 +5,26 @@ const OWNER_EMAIL = "info@360websolutions.co.uk";
 const SMTP_USER = process.env.SMTP_USER ?? OWNER_EMAIL;
 const SMTP_PASS = process.env.SMTP_PASS ?? "";
 
+const MAX = {
+  name: 100,
+  email: 200,
+  phone: 30,
+  company: 200,
+  message: 2000,
+} as const;
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 const transporter = nodemailer.createTransport({
   service: "gmail",
   auth: { user: SMTP_USER, pass: SMTP_PASS },
 });
+
+function asTrimmedString(value: unknown): string {
+  if (typeof value === "string") return value.trim();
+  if (value == null) return "";
+  return String(value).trim();
+}
 
 /* ------------------------------------------------------------------ */
 /*  Owner notification                                                 */
@@ -87,20 +103,25 @@ function thankYouHtml(name: string, formType: string) {
 /* ------------------------------------------------------------------ */
 export async function POST(req: NextRequest) {
   try {
-    const body = await req.json();
-    const {
-      formType = "contact",
-      name = "",
-      email = "",
-      phone = "",
-      company = "",
-      message = "",
-      preferred_date = "",
-      preferred_time = "",
-      industry = "",
-      services = "",
-      timezone = "",
-    } = body as Record<string, string>;
+    const body = (await req.json()) as Record<string, unknown>;
+
+    // Honeypot: bots that fill "hp_ref_x7" get a fake success — no email sent.
+    if (typeof body.hp_ref_x7 === "string" && body.hp_ref_x7.trim() !== "") {
+      console.warn("contact honeypot tripped");
+      return NextResponse.json({ ok: true });
+    }
+
+    const formType = asTrimmedString(body.formType) || "contact";
+    const name = asTrimmedString(body.name);
+    const email = asTrimmedString(body.email);
+    const phone = asTrimmedString(body.phone);
+    const company = asTrimmedString(body.company);
+    const message = asTrimmedString(body.message);
+    const preferred_date = asTrimmedString(body.preferred_date);
+    const preferred_time = asTrimmedString(body.preferred_time);
+    const industry = asTrimmedString(body.industry);
+    const services = asTrimmedString(body.services);
+    const timezone = asTrimmedString(body.timezone);
 
     if (!name || !email) {
       return NextResponse.json(
@@ -109,9 +130,44 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    if (name.length > MAX.name) {
+      return NextResponse.json(
+        { error: `Name must be ${MAX.name} characters or fewer.` },
+        { status: 400 },
+      );
+    }
+
+    if (email.length > MAX.email) {
+      return NextResponse.json(
+        { error: `Email must be ${MAX.email} characters or fewer.` },
+        { status: 400 },
+      );
+    }
+
+    if (!EMAIL_RE.test(email)) {
       return NextResponse.json(
         { error: "Invalid email address." },
+        { status: 400 },
+      );
+    }
+
+    if (phone.length > MAX.phone) {
+      return NextResponse.json(
+        { error: `Phone must be ${MAX.phone} characters or fewer.` },
+        { status: 400 },
+      );
+    }
+
+    if (company.length > MAX.company) {
+      return NextResponse.json(
+        { error: `Company must be ${MAX.company} characters or fewer.` },
+        { status: 400 },
+      );
+    }
+
+    if (message.length > MAX.message) {
+      return NextResponse.json(
+        { error: `Message must be ${MAX.message} characters or fewer.` },
         { status: 400 },
       );
     }

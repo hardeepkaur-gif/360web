@@ -22,6 +22,7 @@
       email: String(fd.get("email") || "").trim(),
       phone: String(fd.get("phone") || "").trim(),
       services: String(fd.get("services") || "").trim(),
+      hp_ref_x7: String(fd.get("hp_ref_x7") || "").trim(),
     };
 
     if (submitBtn) {
