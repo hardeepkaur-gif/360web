@@ -4,6 +4,21 @@
   var form = document.getElementById("cs-audit-form");
   if (!form) return;
 
+  // Ensure honeypot exists without touching the real "website" input.
+  if (!form.querySelector('input[name="hp_ref_x7"]')) {
+    var hp = document.createElement("div");
+    hp.className = "form-hp";
+    hp.setAttribute("aria-hidden", "true");
+    hp.setAttribute(
+      "style",
+      "position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden;",
+    );
+    hp.innerHTML =
+      '<label for="cs-audit-hp-ref-x7">Website</label>' +
+      '<input type="text" name="hp_ref_x7" id="cs-audit-hp-ref-x7" value="" tabindex="-1" autocomplete="off" />';
+    form.insertBefore(hp, form.firstChild);
+  }
+
   var btn = document.getElementById("cs-audit-submit");
   var ok = document.getElementById("cs-audit-ok");
   var err = document.getElementById("cs-audit-err");
@@ -43,6 +58,7 @@
         email: String(fd.get("email") || "").trim(),
         company: website,
         message: message,
+        hp_ref_x7: String(fd.get("hp_ref_x7") || "").trim(),
       }),
     })
       .then(function (res) {
