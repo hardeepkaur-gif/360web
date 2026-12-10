@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Sora } from "next/font/google";
+import Script from "next/script";
 import { DEFERRED_STYLES_LOADER } from "@/lib/deferredStyles";
 import { SITE_URL } from "@/lib/site";
 import { DEFAULT_SOCIAL_IMAGE, SITE_NAME } from "@/lib/socialMeta";
@@ -11,6 +12,8 @@ import { MobileNavToggle } from "@/components/MobileNavToggle";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteSchemaScript } from "@/components/SiteSchemaScript";
 import TawkChat from "@/components/TawkChat";
+
+const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? "";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -337,6 +340,17 @@ export default function RootLayout({
         <CookieConsentBanner />
         <TawkChat />
         <DeferredTracking />
+        <Script
+          id="turnstile-site-key"
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `window.__TURNSTILE_SITE_KEY__=${JSON.stringify(TURNSTILE_SITE_KEY)};`,
+          }}
+        />
+        <Script
+          src="/js/turnstile-helper.js"
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   );

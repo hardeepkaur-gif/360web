@@ -49,18 +49,37 @@
       btn.textContent = "Sending…";
     }
 
-    fetch("/api/contact", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        formType: "contact",
-        name: String(fd.get("name") || "").trim(),
-        email: String(fd.get("email") || "").trim(),
-        company: website,
-        message: message,
-        hp_ref_x7: String(fd.get("hp_ref_x7") || "").trim(),
-      }),
-    })
+    var turnstile =
+      window.siteTurnstile && typeof window.siteTurnstile.getToken === "function"
+        ? window.siteTurnstile
+        : null;
+
+    var payload = {
+      formType: "contact",
+      name: String(fd.get("name") || "").trim(),
+      email: String(fd.get("email") || "").trim(),
+      company: website,
+      message: message,
+      hp_ref_x7: String(fd.get("hp_ref_x7") || "").trim(),
+    };
+
+    Promise.resolve()
+      .then(function () {
+        return turnstile ? turnstile.getToken(form) : "";
+      })
+      .then(function (token) {
+        if (window.__TURNSTILE_SITE_KEY__ && !token) {
+          throw new Error(
+            "Verification could not load. Please refresh and try again.",
+          );
+        }
+        payload.turnstileToken = token || "";
+        return fetch("/api/contact", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+      })
       .then(function (res) {
         return res.json().then(function (data) {
           if (!res.ok) throw new Error(data.error || "Failed to send. Please try again.");
@@ -78,6 +97,9 @@
         }
       })
       .finally(function () {
+        if (turnstile && typeof turnstile.reset === "function") {
+          turnstile.reset(form);
+        }
         if (btn) {
           btn.disabled = false;
           btn.innerHTML = defaultHtml;
