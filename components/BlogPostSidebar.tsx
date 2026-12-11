@@ -40,7 +40,7 @@ export function BlogPostSidebar({
                     {image ? (
                       <Image
                         src={image.url}
-                        alt=""
+                        alt={title}
                         width={68}
                         height={68}
                         sizes="(max-width: 991px) 64px, 68px"

@@ -860,7 +860,7 @@ export default function OnPageSEO() {
         <div className={`${INNER} relative z-10 flex flex-col items-center text-center`}>
           <img
             src="/assets/images/logo.webp"
-            alt=""
+            alt="360 Web Solutions"
             width={38}
             height={38}
             className={`${IMG} mb-6 max-h-[38px] max-w-[38px]`}
@@ -1267,7 +1267,7 @@ export default function OnPageSEO() {
         <div className={`${INNER} relative z-10 flex flex-col items-center text-center`}>
           <img
             src="/assets/images/logo.webp"
-            alt=""
+            alt="360 Web Solutions"
             width={38}
             height={38}
             className={`${IMG} mb-6 max-h-[38px] max-w-[38px]`}
