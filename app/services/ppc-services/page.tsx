@@ -490,7 +490,7 @@ export default function PpcServicesPage() {
         dangerouslySetInnerHTML={{ __html: html }}
         suppressHydrationWarning
       />
-      <Script src="/js/main.js?v=20261126c" strategy="lazyOnload" />
+      <Script src="/js/main.js?v=20261211a" strategy="lazyOnload" />
       <Script src="/js/ppc-services-include.js" strategy="lazyOnload" />
       {/* After main.js so PPC steps win over homepage Discover defaults */}
       <Script src="/js/ppc-process.js?v=20261126c" strategy="lazyOnload" />

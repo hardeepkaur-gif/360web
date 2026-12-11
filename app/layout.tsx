@@ -348,7 +348,7 @@ export default function RootLayout({
           }}
         />
         <Script
-          src="/js/turnstile-helper.js"
+          src="/js/turnstile-helper.js?v=20261211a"
           strategy="afterInteractive"
         />
       </body>

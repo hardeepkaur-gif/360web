@@ -62,7 +62,7 @@ export default function HealthcareDigitalMarketingAgencyPage() {
         dangerouslySetInnerHTML={{ __html: html }}
         suppressHydrationWarning
       />
-      <Script src="/js/main.js" strategy="lazyOnload" />
+      <Script src="/js/main.js?v=20261211a" strategy="lazyOnload" />
       <Script
         src="/js/healthcare-marketing-services-include.js"
         strategy="lazyOnload"
@@ -71,7 +71,7 @@ export default function HealthcareDigitalMarketingAgencyPage() {
         src="/js/healthcare-growth-framework.js?v=20260721w"
         strategy="afterInteractive"
       />
-      <Script src="/js/hero-lead-form.js?v=20260718" strategy="afterInteractive" />
+      <Script src="/js/hero-lead-form.js?v=20261211a" strategy="afterInteractive" />
     </>
   );
 }

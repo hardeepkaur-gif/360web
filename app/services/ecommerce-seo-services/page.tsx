@@ -279,7 +279,7 @@ export default function EcommerceSeoServicesPage() {
         dangerouslySetInnerHTML={{ __html: html }}
         suppressHydrationWarning
       />
-      <Script src="/js/main.js?v=20261126c" strategy="lazyOnload" />
+      <Script src="/js/main.js?v=20261211a" strategy="lazyOnload" />
       <Script
         src="/js/ecommerce-seo-include.js?v=20261202a"
         strategy="lazyOnload"

@@ -350,7 +350,7 @@ export default function SeoConsultancyServicesPage() {
         dangerouslySetInnerHTML={{ __html: html }}
         suppressHydrationWarning
       />
-      <Script src="/js/main.js?v=20261126c" strategy="lazyOnload" />
+      <Script src="/js/main.js?v=20261211a" strategy="lazyOnload" />
       <Script
         src="/js/seo-consultancy-process.js?v=20261130d"
         strategy="lazyOnload"

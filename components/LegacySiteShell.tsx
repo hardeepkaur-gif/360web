@@ -16,7 +16,7 @@ export function LegacySiteShell({ children }: LegacySiteShellProps) {
         suppressHydrationWarning
       />
       <main id="main">{children}</main>
-      <Script src="/js/main.js" strategy="lazyOnload" />
+      <Script src="/js/main.js?v=20261211a" strategy="lazyOnload" />
     </>
   );
 }

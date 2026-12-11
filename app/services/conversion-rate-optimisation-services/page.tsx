@@ -67,7 +67,7 @@ export default function ConversionRateOptimisationServicesPage() {
         dangerouslySetInnerHTML={{ __html: html }}
         suppressHydrationWarning
       />
-      <Script src="/js/main.js" strategy="lazyOnload" />
+      <Script src="/js/main.js?v=20261211a" strategy="lazyOnload" />
       <Script
         id="cro-process"
         src="/js/cro-process.js"

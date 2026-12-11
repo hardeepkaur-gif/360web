@@ -58,20 +58,20 @@ const nextConfig: NextConfig = {
         ],
       },
       {
-        source: "/js/:path*",
+        source: "/js/(.*)",
         headers: [
           {
             key: "Cache-Control",
-            value: "public, max-age=86400, must-revalidate",
+            value: "public, max-age=0, must-revalidate",
           },
         ],
       },
       {
-        source: "/css/:path*",
+        source: "/css/(.*)",
         headers: [
           {
             key: "Cache-Control",
-            value: "public, max-age=86400, must-revalidate",
+            value: "public, max-age=0, must-revalidate",
           },
         ],
       },
