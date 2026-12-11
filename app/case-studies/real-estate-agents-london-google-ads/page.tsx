@@ -33,7 +33,7 @@ export default function RealEstateAgentsLondonGoogleAdsCaseStudyPage() {
         dangerouslySetInnerHTML={{ __html: html }}
         suppressHydrationWarning
       />
-      <Script src="/js/main.js" strategy="lazyOnload" />
+      <Script src="/js/main.js?v=20261211a" strategy="lazyOnload" />
     </>
   );
 }

@@ -779,7 +779,7 @@ export default function CopywritingAgencyPage() {
         dangerouslySetInnerHTML={{ __html: html }}
         suppressHydrationWarning
       />
-      <Script src="/js/main.js" strategy="afterInteractive" />
+      <Script src="/js/main.js?v=20261211a" strategy="afterInteractive" />
       <Script
         src="/js/copywriting-services-include.js?v=20260820a"
         strategy="afterInteractive"

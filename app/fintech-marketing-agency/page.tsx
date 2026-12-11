@@ -526,7 +526,7 @@ export default function FintechMarketingAgencyPage() {
         dangerouslySetInnerHTML={{ __html: html }}
         suppressHydrationWarning
       />
-      <Script src="/js/main.js" strategy="lazyOnload" />
+      <Script src="/js/main.js?v=20261211a" strategy="lazyOnload" />
       <Script
         src="/js/fintech-marketing-services-include.js"
         strategy="lazyOnload"
@@ -535,7 +535,7 @@ export default function FintechMarketingAgencyPage() {
         src="/js/fintech-growth-framework.js"
         strategy="afterInteractive"
       />
-      <Script src="/js/hero-lead-form.js?v=20260718" strategy="afterInteractive" />
+      <Script src="/js/hero-lead-form.js?v=20261211a" strategy="afterInteractive" />
     </>
   );
 }

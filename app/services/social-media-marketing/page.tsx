@@ -74,8 +74,8 @@ export default function SocialMediaMarketingPage() {
         dangerouslySetInnerHTML={{ __html: html }}
         suppressHydrationWarning
       />
-      <Script src="/js/main.js" strategy="lazyOnload" />
-      <Script src="/js/hero-lead-form.js?v=20260719" strategy="afterInteractive" />
+      <Script src="/js/main.js?v=20261211a" strategy="lazyOnload" />
+      <Script src="/js/hero-lead-form.js?v=20261211a" strategy="afterInteractive" />
     </>
   );
 }

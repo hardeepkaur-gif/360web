@@ -713,7 +713,7 @@ export default function ContentMarketingServicesPage() {
         dangerouslySetInnerHTML={{ __html: html }}
         suppressHydrationWarning
       />
-      <Script src="/js/main.js?v=20261126c" strategy="lazyOnload" />
+      <Script src="/js/main.js?v=20261211a" strategy="lazyOnload" />
       <Script src="/js/content-marketing-include.js?v=20261127b" strategy="lazyOnload" />
     </>
   );

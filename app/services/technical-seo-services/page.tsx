@@ -256,7 +256,7 @@ export default function TechnicalSeoServicesPage() {
         dangerouslySetInnerHTML={{ __html: html }}
         suppressHydrationWarning
       />
-      <Script src="/js/main.js?v=20261126c" strategy="lazyOnload" />
+      <Script src="/js/main.js?v=20261211a" strategy="lazyOnload" />
       <Script
         src="/js/technical-seo-process.js?v=20261201a"
         strategy="lazyOnload"

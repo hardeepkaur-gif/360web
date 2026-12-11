@@ -46,7 +46,7 @@
 
     if (btn) {
       btn.disabled = true;
-      btn.textContent = "Sending…";
+      btn.textContent = "Verifying…";
     }
 
     var turnstile =
@@ -73,6 +73,7 @@
             "Verification could not load. Please refresh and try again.",
           );
         }
+        if (btn) btn.textContent = "Sending…";
         payload.turnstileToken = token || "";
         return fetch("/api/contact", {
           method: "POST",

@@ -123,7 +123,7 @@ export default function EmailMarketingServicesPage() {
         dangerouslySetInnerHTML={{ __html: html }}
         suppressHydrationWarning
       />
-      <Script src="/js/main.js" strategy="lazyOnload" />
+      <Script src="/js/main.js?v=20261211a" strategy="lazyOnload" />
       <Script src="/js/email-marketing-services-include.js" strategy="lazyOnload" />
       <Script
         id="email-marketing-process"

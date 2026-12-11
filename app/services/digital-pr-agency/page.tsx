@@ -317,7 +317,7 @@ export default function DigitalPrAgencyPage() {
         dangerouslySetInnerHTML={{ __html: html }}
         suppressHydrationWarning
       />
-      <Script src="/js/main.js" strategy="lazyOnload" />
+      <Script src="/js/main.js?v=20261211a" strategy="lazyOnload" />
       <Script
         src="/js/digital-pr-services-include.js?v=20260824a"
         strategy="afterInteractive"

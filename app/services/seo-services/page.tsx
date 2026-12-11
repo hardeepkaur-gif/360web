@@ -594,7 +594,7 @@ export default function SeoServicesPage() {
         dangerouslySetInnerHTML={{ __html: html }}
         suppressHydrationWarning
       />
-      <Script src="/js/main.js?v=20261126c" strategy="lazyOnload" />
+      <Script src="/js/main.js?v=20261211a" strategy="lazyOnload" />
       <Script src="/js/seo-services-process.js?v=20261127a" strategy="lazyOnload" />
       <Script src="/js/seo-services-include.js?v=20261127a" strategy="lazyOnload" />
     </>

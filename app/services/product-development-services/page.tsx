@@ -357,7 +357,7 @@ export default function ProductDevelopmentServicesPage() {
         dangerouslySetInnerHTML={{ __html: html }}
         suppressHydrationWarning
       />
-      <Script src="/js/main.js?v=20261126c" strategy="lazyOnload" />
+      <Script src="/js/main.js?v=20261211a" strategy="lazyOnload" />
       <Script
         src="/js/product-development-process.js?v=20261128e"
         strategy="lazyOnload"

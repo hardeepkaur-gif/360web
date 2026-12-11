@@ -193,7 +193,7 @@ export default function LocalSeoServicesPage() {
         dangerouslySetInnerHTML={{ __html: html }}
         suppressHydrationWarning
       />
-      <Script src="/js/main.js" strategy="lazyOnload" />
+      <Script src="/js/main.js?v=20261211a" strategy="lazyOnload" />
       <Script src="/js/local-seo-what-is.js" strategy="lazyOnload" />
       <Script src="/js/local-seo-services-include.js" strategy="lazyOnload" />
       <Script
@@ -201,7 +201,7 @@ export default function LocalSeoServicesPage() {
         src="/js/local-seo-process.js"
         strategy="lazyOnload"
       />
-      <Script src="/js/hero-lead-form.js?v=20260719" strategy="afterInteractive" />
+      <Script src="/js/hero-lead-form.js?v=20261211a" strategy="afterInteractive" />
     </>
   );
 }
