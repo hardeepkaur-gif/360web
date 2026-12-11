@@ -26,6 +26,83 @@ function asTrimmedString(value: unknown): string {
   return String(value).trim();
 }
 
+type TurnstileVerifyResult =
+  | { ok: true }
+  | { ok: false; status: number; error: string };
+
+async function verifyTurnstile(
+  token: string,
+  remoteip: string | undefined,
+): Promise<TurnstileVerifyResult> {
+  const secret = process.env.TURNSTILE_SECRET_KEY;
+  if (!secret) {
+    if (process.env.NODE_ENV === "production") {
+      console.error("TURNSTILE_SECRET_KEY is not set");
+      return {
+        ok: false,
+        status: 500,
+        error: "Verification is not configured.",
+      };
+    }
+    return { ok: true };
+  }
+
+  if (!token) {
+    return {
+      ok: false,
+      status: 400,
+      error: "Please complete the verification and try again.",
+    };
+  }
+
+  const body = new URLSearchParams();
+  body.set("secret", secret);
+  body.set("response", token);
+  if (remoteip) body.set("remoteip", remoteip);
+
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 5000);
+
+  try {
+    const res = await fetch(
+      "https://challenges.cloudflare.com/turnstile/v0/siteverify",
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body,
+        signal: controller.signal,
+      },
+    );
+    const data = (await res.json()) as {
+      success?: boolean;
+      "error-codes"?: string[];
+    };
+
+    if (data.success !== true) {
+      console.warn(
+        "[contact] turnstile failed",
+        data["error-codes"] ?? ["unknown"],
+      );
+      return {
+        ok: false,
+        status: 400,
+        error: "Verification failed. Please refresh and try again.",
+      };
+    }
+
+    return { ok: true };
+  } catch (err) {
+    console.error("[contact] turnstile verify request failed:", err);
+    return {
+      ok: false,
+      status: 503,
+      error: "Verification service is unavailable. Please try again in a moment.",
+    };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 /* ------------------------------------------------------------------ */
 /*  Owner notification                                                 */
 /* ------------------------------------------------------------------ */
@@ -169,6 +246,19 @@ export async function POST(req: NextRequest) {
       return NextResponse.json(
         { error: `Message must be ${MAX.message} characters or fewer.` },
         { status: 400 },
+      );
+    }
+
+    const turnstileToken = asTrimmedString(body.turnstileToken);
+    const forwarded = req.headers.get("x-forwarded-for");
+    const remoteip = forwarded
+      ? forwarded.split(",")[0]?.trim() || undefined
+      : undefined;
+    const turnstile = await verifyTurnstile(turnstileToken, remoteip);
+    if (!turnstile.ok) {
+      return NextResponse.json(
+        { error: turnstile.error },
+        { status: turnstile.status },
       );
     }
 
