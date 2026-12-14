@@ -128,6 +128,9 @@ export function getCaseStudyBreadcrumbTrail(
 export const PAGE_BREADCRUMBS = {
   aboutUs: [{ name: "About Us", path: "/about-us" }],
   contactUs: [{ name: "Contact Us", path: "/contact-us" }],
+  bookAFreeEvaluation: [
+    { name: "Book a Free Evaluation", path: "/book-a-free-evaluation" },
+  ],
   caseStudies: [{ name: "Case Studies", path: "/case-studies" }],
   services: [{ name: "Services", path: "/services" }],
   privacyPolicy: [{ name: "Privacy Policy", path: "/privacy-policy" }],
@@ -182,6 +185,8 @@ export const PAGE_DESCRIPTIONS = {
     "360 Web Solutions is a UK AI-powered digital agency headquartered in London.",
   contactUs:
     "Contact 360 Web Solutions — London HQ, phone, email, and enquiry form.",
+  bookAFreeEvaluation:
+    "Book a free 1-hour digital marketing strategy session with a senior strategist at 360 Web Solutions.",
   caseStudies:
     "Case studies from 360 Web Solutions across ecommerce, SaaS, healthcare, and more.",
   services:

@@ -13,6 +13,7 @@ const staticPages: SitemapEntry[] = [
   { path: "", changeFrequency: "weekly", priority: 1 },
   { path: "/about-us", changeFrequency: "monthly", priority: 0.8 },
   { path: "/contact-us", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/book-a-free-evaluation", changeFrequency: "monthly", priority: 0.8 },
   { path: "/services", changeFrequency: "weekly", priority: 0.9 },
   { path: "/case-studies", changeFrequency: "monthly", priority: 0.8 },
   { path: "/blogs", changeFrequency: "weekly", priority: 0.7 },
