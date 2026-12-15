@@ -65,6 +65,7 @@ const servicePages: SitemapEntry[] = [
   "email-marketing-services",
   "ppc-services",
   "google-ads-management-services",
+  "youtube-marketing-agency",
   "conversion-rate-optimisation-services",
   "product-development-services",
   "web-development-services",

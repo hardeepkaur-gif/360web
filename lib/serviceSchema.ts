@@ -147,6 +147,15 @@ export const SERVICE_SCHEMAS = {
     description:
       "Google Ads management for UK businesses — end-to-end campaign strategy, keyword targeting, landing page performance, and transparent pricing.",
   },
+  "youtube-marketing-agency": {
+    slug: "youtube-marketing-agency",
+    name: "YouTube Marketing Agency",
+    serviceType: "YouTube Marketing",
+    path: "/services/youtube-marketing-agency",
+    description:
+      "Getting YouTube views but no enquiries? Our London YouTube marketing agency makes and runs your ads in-house, and judges every campaign on leads. Book a call.",
+  },
+
   "conversion-rate-optimisation-services": {
     slug: "conversion-rate-optimisation-services",
     name: "Conversion Rate Optimisation Services",

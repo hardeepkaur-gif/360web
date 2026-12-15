@@ -71,9 +71,14 @@ export const SITE_SERVICES = [
     path: "/services/google-ads-management-services",
   },
   {
+    name: "YouTube Marketing Agency",
+    path: "/services/youtube-marketing-agency",
+  },
+  {
     name: "Conversion Rate Optimisation Services",
     path: "/services/conversion-rate-optimisation-services",
   },
+
   {
     name: "Product Development Services",
     path: "/services/product-development-services",
