@@ -5,7 +5,7 @@ export const DEFERRED_STYLES_LOADER = `
   var href=(p===''||p==='/')?'/css/home.min.css':'/css/inner.min.css';
   var link=document.createElement('link');
   link.rel='stylesheet';
-  link.href=href+'?v=20261014b';
+  link.href=href+'?v=20261215b';
   document.head.appendChild(link);
 })();
 `.trim();

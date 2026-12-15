@@ -2013,7 +2013,8 @@ h2 {
 /* ============================================================
    ============ GOOGLE REVIEWS — TESTIMONIALS ==================
    ============================================================ */
-.gr-section {
+.gr-section,
+#testimonials.gr-section {
   background: #ffffff;
   position: relative;
   padding-bottom: 0;
@@ -16002,7 +16003,46 @@ section.about-system.section {
 }
 
 
-/* Homepage case studies: second row as an auto-advancing slider */
+/* Homepage case studies: horizontal slider with nav controls */
+#work .work__carousel {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+}
+#work .work__nav {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--white);
+  color: var(--navy);
+  box-shadow: var(--shadow-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 2;
+  transition: background-color .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease), opacity .2s var(--ease);
+}
+#work .work__nav:hover:not(:disabled) {
+  background: var(--navy);
+  color: var(--white);
+  border-color: var(--navy);
+}
+#work .work__nav:disabled {
+  opacity: .35;
+  cursor: default;
+}
+#work .work__nav:focus-visible {
+  outline: 3px solid rgba(26, 95, 191, .28);
+  outline-offset: 2px;
+}
 #work .work__grid {
   display: flex;
   gap: 24px;
@@ -16012,8 +16052,9 @@ section.about-system.section {
   scroll-padding-inline: 4px;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
-  padding: 14px 4px 34px;
-  margin: -14px -4px -34px;
+  padding: 14px 4px 18px;
+  margin: -14px -4px -18px;
+  min-width: 0;
 }
 #work .work__grid::-webkit-scrollbar { display: none; }
 #work .work__grid > .work-card {
@@ -16021,10 +16062,58 @@ section.about-system.section {
   min-width: 0;
   scroll-snap-align: start;
 }
+#work .work__empty {
+  margin: 8px 0 0;
+  text-align: center;
+  color: var(--ink-3);
+  font-size: 15px;
+  font-weight: 600;
+}
+#work .work__pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 18px;
+  flex-wrap: wrap;
+}
+#work .work__dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+#work .work__dot {
+  width: 10px;
+  height: 10px;
+  min-width: 10px;
+  border-radius: 999px;
+  border: 0;
+  padding: 0;
+  background: rgba(15, 42, 74, .18);
+  cursor: pointer;
+  transition: transform .2s var(--ease), background-color .2s var(--ease), width .2s var(--ease);
+}
+#work .work__dot.is-active {
+  width: 26px;
+  background: var(--coral);
+}
+#work .work__dot:focus-visible {
+  outline: 3px solid rgba(255, 77, 58, .28);
+  outline-offset: 2px;
+}
+#work .work__counter {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-3);
+  letter-spacing: .02em;
+  min-width: 3.5rem;
+  text-align: center;
+}
 @media (max-width: 1100px) {
   #work .work__grid > .work-card { flex-basis: calc((100% - 24px) / 2); }
 }
 @media (max-width: 720px) {
+  #work .work__carousel { gap: 6px; }
   #work .work__grid { gap: 16px; }
   #work .work__grid > .work-card { flex-basis: 100%; }
 }
