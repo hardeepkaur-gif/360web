@@ -31,6 +31,32 @@
 
   const padLeft = () => parseFloat(getComputedStyle(track).paddingLeft) || 0;
 
+  // Desktop shows 3 cards, so the track used to end once card 7 was at the
+  // left edge. Cards 8 and 9 could never become the active slide. A trailing
+  // spacer gives the last cards enough room to align to the start.
+  const endSpacer = document.createElement("div");
+  endSpacer.className = "work__end-spacer";
+  endSpacer.setAttribute("aria-hidden", "true");
+  endSpacer.style.flex = "0 0 auto";
+  endSpacer.style.width = "0px";
+  endSpacer.style.scrollSnapAlign = "none";
+  endSpacer.style.pointerEvents = "none";
+  track.appendChild(endSpacer);
+
+  const syncEndSpacer = () => {
+    const list = visibleCards();
+    const saved = track.scrollLeft;
+    endSpacer.style.width = "0px";
+    if (list.length <= 1) return;
+
+    const last = list[list.length - 1];
+    const target = Math.max(0, last.offsetLeft - track.offsetLeft - padLeft());
+    const max = Math.max(0, track.scrollWidth - track.clientWidth);
+    const deficit = Math.max(0, Math.ceil(target - max));
+    endSpacer.style.width = `${deficit}px`;
+    if (track.scrollLeft !== saved) track.scrollLeft = saved;
+  };
+
   const scrollToCard = (card, behavior = "smooth") => {
     if (!card) return;
     track.scrollTo({
@@ -107,15 +133,11 @@
     if (list.length <= 1) return;
     const max = track.scrollWidth - track.clientWidth;
     if (max <= 2) return;
-    if (track.scrollLeft >= max - 2) {
-      scrollToCard(list[0]);
-      return;
-    }
     const next = list.find(
       (card) =>
         card.offsetLeft - track.offsetLeft - padLeft() > track.scrollLeft + 2,
     );
-    if (next) scrollToCard(next);
+    scrollToCard(next || list[0]);
   };
 
   const goBy = (delta) => {
@@ -177,6 +199,7 @@
     const list = visibleCards();
     if (emptyEl) emptyEl.hidden = list.length > 0;
     track.hidden = list.length === 0;
+    syncEndSpacer();
 
     if (scroll) {
       track.scrollTo({ left: 0, behavior: "auto" });
@@ -265,6 +288,14 @@
   }).observe(track);
 
   updateCounts();
+
+  if (typeof ResizeObserver !== "undefined") {
+    new ResizeObserver(() => {
+      syncEndSpacer();
+      updatePager();
+    }).observe(track);
+  }
+
   applyFilter(
     filtersRoot?.querySelector(".work__filter.is-active")?.dataset.filter ||
       "all",
