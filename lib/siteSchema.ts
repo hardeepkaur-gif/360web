@@ -47,6 +47,10 @@ export const SITE_SERVICES = [
     path: "/services/copywriting-agency",
   },
   {
+    name: "Content Strategy Agency",
+    path: "/services/content-strategy-agency",
+  },
+  {
     name: "AI Consultancy Services",
     path: "/services/ai-consultancy-services",
   },

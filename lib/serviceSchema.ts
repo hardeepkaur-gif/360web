@@ -90,6 +90,14 @@ export const SERVICE_SCHEMAS = {
     description:
       "Copywriting services for UK businesses that turn strategy, brand positioning, and customer insight into clear copy that drives action.",
   },
+  "content-strategy-agency": {
+    slug: "content-strategy-agency",
+    name: "Content Strategy Agency",
+    serviceType: "Content Strategy",
+    path: "/services/content-strategy-agency",
+    description:
+      "Publishing every week but can't tell what brings in work? Our London content strategy agency plans what to post and tracks it against enquiries. Book a call.",
+  },
   "ai-consultancy-services": {
     slug: "ai-consultancy-services",
     name: "AI Consultancy Services",
