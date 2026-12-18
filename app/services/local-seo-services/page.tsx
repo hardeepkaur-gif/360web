@@ -76,7 +76,7 @@ body:has(#local-seo-hero-title) #main.svc-page {
 }
 
 #local-seo-packages-pricing.section {
-  padding-top: 0;
+  padding-top: 70px;
 }
 
 #local-seo-why-matters .seo-who-needs__lede {
@@ -167,6 +167,194 @@ body:has(#local-seo-hero-title) #main.svc-page {
     min-height: 0;
     object-fit: cover;
     object-position: center;
+  }
+}
+
+#local-seo-case-study.section {
+  background: var(--soft, #f5f7fa);
+}
+
+#local-seo-case-study .local-seo-case__card {
+  background: #fff;
+  border: 1px solid #dce4f0;
+  border-radius: 24px;
+  padding: 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  color: #0f2a4a;
+}
+
+#local-seo-case-study .local-seo-case__top {
+  display: flex;
+  gap: 52px;
+  align-items: center;
+}
+
+#local-seo-case-study .local-seo-case__intro {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+#local-seo-case-study .local-seo-case__tag {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1d5fc2;
+}
+
+#local-seo-case-study .local-seo-case__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 34px;
+  line-height: 1.22;
+  color: #0f2a4a;
+  text-transform: none;
+  text-wrap: balance;
+}
+
+#local-seo-case-study .local-seo-case__lede {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.6;
+  color: #4a5a73;
+}
+
+#local-seo-case-study .local-seo-case__media {
+  width: 440px;
+  flex-shrink: 0;
+  margin: 0;
+  border: 1px solid #dce4f0;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 10px 30px rgba(15, 42, 74, 0.08);
+}
+
+#local-seo-case-study .local-seo-case__media img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+#local-seo-case-study .local-seo-case__stats {
+  display: flex;
+  gap: 32px;
+  border-top: 1px solid #dce4f0;
+  padding-top: 32px;
+}
+
+#local-seo-case-study .local-seo-case__stat {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+#local-seo-case-study .local-seo-case__stat-num {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 42px;
+  line-height: 1.1;
+  color: #1d5fc2;
+}
+
+#local-seo-case-study .local-seo-case__stat-label {
+  font-size: 15px;
+  line-height: 1.45;
+  color: #4a5a73;
+}
+
+#local-seo-case-study .local-seo-case__bottom {
+  display: flex;
+  gap: 40px;
+  align-items: center;
+  border-top: 1px solid #dce4f0;
+  padding-top: 32px;
+}
+
+#local-seo-case-study .local-seo-case__quote {
+  margin: 0;
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#local-seo-case-study .local-seo-case__quote blockquote {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.6;
+  color: #0f2a4a;
+}
+
+#local-seo-case-study .local-seo-case__quote figcaption {
+  font-size: 15px;
+  color: #4a5a73;
+}
+
+#local-seo-case-study .local-seo-case__quote figcaption strong {
+  color: #0f2a4a;
+  font-weight: 600;
+}
+
+#local-seo-case-study .local-seo-case__btn {
+  flex-shrink: 0;
+  box-sizing: border-box;
+  min-height: 52px;
+  padding: 16px 28px;
+  border-radius: 15px;
+  background: #ff4d3a;
+  color: #fff;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 20px;
+  text-decoration: none;
+  text-align: center;
+  transition: background .25s ease, transform .25s ease;
+}
+
+#local-seo-case-study .local-seo-case__btn:hover {
+  background: #e8402e;
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 960px) {
+  #local-seo-case-study .local-seo-case__top {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 32px;
+  }
+  #local-seo-case-study .local-seo-case__media {
+    width: 100%;
+  }
+}
+
+@media (max-width: 767px) {
+  #local-seo-case-study .local-seo-case__card {
+    padding: 24px 20px;
+    gap: 28px;
+    border-radius: 20px;
+  }
+  #local-seo-case-study .local-seo-case__stats,
+  #local-seo-case-study .local-seo-case__bottom {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+    padding-top: 24px;
+  }
+  #local-seo-case-study .local-seo-case__stat-num {
+    font-size: 34px;
+  }
+  #local-seo-case-study .local-seo-case__quote blockquote {
+    font-size: 16px;
+  }
+  #local-seo-case-study .local-seo-case__btn {
+    width: 100%;
   }
 }
 `;
