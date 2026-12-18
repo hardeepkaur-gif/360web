@@ -199,45 +199,11 @@ body:has(#local-seo-hero-title) #main.svc-page {
   gap: 16px;
 }
 
-#local-seo-case-study .local-seo-case__tag {
-  font-size: 14px;
-  font-weight: 600;
-  color: #1d5fc2;
-}
-
-#local-seo-case-study .local-seo-case__title {
-  margin: 0;
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 34px;
-  line-height: 1.22;
-  color: #0f2a4a;
-  text-transform: none;
-  text-wrap: balance;
-}
-
 #local-seo-case-study .local-seo-case__lede {
   margin: 0;
   font-size: 17px;
   line-height: 1.6;
   color: #4a5a73;
-}
-
-#local-seo-case-study .local-seo-case__media {
-  width: 440px;
-  flex-shrink: 0;
-  margin: 0;
-  border: 1px solid #dce4f0;
-  border-radius: 18px;
-  overflow: hidden;
-  background: #fff;
-  box-shadow: 0 10px 30px rgba(15, 42, 74, 0.08);
-}
-
-#local-seo-case-study .local-seo-case__media img {
-  display: block;
-  width: 100%;
-  height: auto;
 }
 
 #local-seo-case-study .local-seo-case__stats {
@@ -328,9 +294,6 @@ body:has(#local-seo-hero-title) #main.svc-page {
     flex-direction: column;
     align-items: stretch;
     gap: 32px;
-  }
-  #local-seo-case-study .local-seo-case__media {
-    width: 100%;
   }
 }
 
